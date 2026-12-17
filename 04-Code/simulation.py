@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import os
 
 # Model parameters
-r = 0000009
+r = 0.000009
 K = 1000
 P0 = 50
 
