@@ -7,6 +7,9 @@ on:
       - '.github/workflows/simulation.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   simulation:
     runs-on: ubuntu-latest
@@ -24,8 +27,12 @@ jobs:
       - name: Run simulation
         run: python 04-Code/simulation.py
 
-      - name: Save research figures
-        uses: actions/upload-artifact@v4
-        with:
-          name: Research-Figures
-          path: 07-Figures/*.png
+      - name: Save results permanently
+        run: |
+          git config user.name "Research Bot"
+          git config user.email "research-bot@users.noreply.github.com"
+          git add 07-Figures/ 06-Simulations/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update simulation results"
+            git push
+          fi
