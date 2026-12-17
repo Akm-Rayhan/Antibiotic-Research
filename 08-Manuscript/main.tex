@@ -19,31 +19,41 @@ Investigation of Antibiotic Resistance}
 \maketitle
 
 \begin{abstract}
-\input{abstract}
+\IfFileExists{abstract.tex}
+{\input{abstract}}{}
 \end{abstract}
 
 \section{Introduction}
-\input{introduction}
+\IfFileExists{introduction.tex}
+{\input{introduction}}{}
 
 \section{Literature Review}
-\input{literature-review}
+\IfFileExists{literature-review.tex}
+{\input{literature-review}}{}
 
 \section{Mathematical Model}
-\input{model}
+\IfFileExists{model.tex}
+{\input{model}}{}
 
 \section{Mathematical Analysis}
-\input{mathematical-analysis}
+\IfFileExists{mathematical-analysis.tex}
+{\input{mathematical-analysis}}{}
 
 \section{Numerical Results}
-\input{numerical-results}
+\IfFileExists{numerical-results.tex}
+{\input{numerical-results}}{}
 
 \section{Discussion}
-\input{discussion}
+\IfFileExists{discussion.tex}
+{\input{discussion}}{}
 
 \section{Conclusion}
-\input{conclusion}
+\IfFileExists{conclusion.tex}
+{\input{conclusion}}{}
 
-\bibliographystyle{plain}
-\bibliography{references}
+\IfFileExists{references.bib}{
+    \bibliographystyle{plain}
+    \bibliography{references}
+}{}
 
 \end{document}
