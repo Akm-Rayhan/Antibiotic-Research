@@ -1,0 +1,31 @@
+name: Research Simulation
+
+on:
+  push:
+    paths:
+      - '04-Code/**'
+      - '.github/workflows/simulation.yml'
+  workflow_dispatch:
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install libraries
+        run: pip install numpy matplotlib
+
+      - name: Run simulation
+        run: python 04-Code/simulation.py
+
+      - name: Save research figures
+        uses: actions/upload-artifact@v4
+        with:
+          name: Research-Figures
+          path: 07-Figures/*.png
